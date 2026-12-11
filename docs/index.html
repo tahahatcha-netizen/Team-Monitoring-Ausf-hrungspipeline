@@ -608,7 +608,7 @@
 
         function createDefaultState() {
             const members = [
-                { id: 'm1', name: 'Dr. Hatcha Taha', role: 'Leitung Bau & Raummanagement' },
+                { id: 'm1', name: 'Dr. Hatcha Taha', role: 'BIM manager' },
                 { id: 'm2', name: 'Katharina Lindner', role: 'Projektleitung Bauvorhaben' },
                 { id: 'm3', name: 'Thomas Weber', role: 'Dienstleister & Verträge' },
                 { id: 'm4', name: 'Sabine Hoffmann', role: 'Instandhaltung & Betreiberpflichten' },
@@ -751,6 +751,12 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.members) && Array.isArray(parsed.tasks)) {
+                        const drHatcha = parsed.members.find(member =>
+                            member.id === 'm1' &&
+                            member.name === 'Dr. Hatcha Taha' &&
+                            member.role === 'Leitung Bau & Raummanagement'
+                        );
+                        if (drHatcha) drHatcha.role = 'BIM manager';
                         parsed.tasks.forEach(normalizeTaskAssignees);
                         return parsed;
                     }
